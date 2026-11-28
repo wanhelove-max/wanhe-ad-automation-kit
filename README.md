@@ -8,7 +8,7 @@
 > 面向跨境独立站、DTC 品牌与出海优化师的开源 **广告自动化脚本 + ROAS/TCO 测算 + 18 项开户/GMC 合规自检 + 广告文案违禁词检测 + AI Agent 投放审查提示词库**。
 
 🔗 **在线免安装工具（GitHub Pages 纯本地运行，零数据上传）**: https://wanhelove-max.github.io/wanhe-ad-automation-kit/  
-🌐 **WANHE AI 官网（企业广告户极速开户 / 防封软路由家宽 / WANHE Studio 素材画布）**: http://18.116.36.90/ad-accounts/ · https://wanhe.info
+🌐 **WANHE AI 官网（企业广告户极速开户 / 防封软路由家宽 / WANHE Studio 素材画布）**: https://ai.wanhe.info/ad-accounts/ · https://wanhe.info
 
 ---
 

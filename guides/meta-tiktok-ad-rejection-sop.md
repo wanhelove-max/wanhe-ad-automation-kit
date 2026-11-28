@@ -25,4 +25,4 @@
 
 - Self-applying through official portals frequently takes **7–10 business days** and gets rejected over minor footer/compliance omissions.
 - Preparing all 18 checklist items via the **[Online Pre-Audit Tool](https://wanhelove-max.github.io/wanhe-ad-automation-kit/)** before submission cuts rejection rates dramatically.
-- Need 1-on-1 fast-track agency onboarding (1–2 business days), managed top-ups, or dedicated compliance evaluation? Visit **[WANHE AI Ad Accounts](http://18.116.36.90/ad-accounts/)**.
+- Need 1-on-1 fast-track agency onboarding (1–2 business days), managed top-ups, or dedicated compliance evaluation? Visit **[WANHE AI Ad Accounts](https://ai.wanhe.info/ad-accounts/)**.
