@@ -1,0 +1,7 @@
+platform,campaign,spend,revenue,impressions,clicks,conversions
+Meta,US_META_CONV_SummerDress_UGC01,420.00,1680.00,32000,740,28
+Meta,US_META_CONV_SummerDress_Static02,185.00,240.00,21000,190,4
+TikTok,UK_TIKTOK_CONV_LedLamp_HookA,310.00,1147.00,45000,990,22
+TikTok,US_TIKTOK_CONV_LedLamp_HookB,95.00,90.00,14000,120,2
+Google,US_GOOGLE_SHOPPING_BrandCore,260.00,910.00,18000,450,15
+Meta,DE_META_CONV_NewTest_V3,38.00,70.00,4200,76,1

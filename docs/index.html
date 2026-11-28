@@ -1,0 +1,1123 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WANHE Ad Automation & Compliance Kit · 出海广告自动化与合规预审工具箱</title>
+  <meta name="description" content="Zero-backend open-source Performance Marketing Automation toolkit for Meta Ads, TikTok Ads & Google Ads: Breakeven ROAS & Agency TCO Calculator, CSV ROAS Watchdog, 18-Point Compliance Pre-Audit Scorer, EN/CN Ad Copy Policy Linter, and UTM Batch Generator." />
+  <style>
+    :root {
+      --bg: #fafafa;
+      --surface: #ffffff;
+      --surface-subtle: #f4f4f5;
+      --border: #e4e4e7;
+      --border-strong: #d4d4d8;
+      --text: #09090b;
+      --text-muted: #52525b;
+      --accent: #09090b;
+      --accent-hover: #27272a;
+      --emerald-bg: #ecfdf5;
+      --emerald-text: #047857;
+      --emerald-border: #a7f3d0;
+      --amber-bg: #fffbeb;
+      --amber-text: #b45309;
+      --amber-border: #fde68a;
+      --red-bg: #fef2f2;
+      --red-text: #b91c1c;
+      --red-border: #fecaca;
+      --blue-bg: #eff6ff;
+      --blue-text: #1d4ed8;
+      --blue-border: #bfdbfe;
+      --radius: 12px;
+      --shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 64px;
+      flex-wrap: wrap;
+      padding: 10px 0;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 15px;
+      letter-spacing: -0.01em;
+    }
+    .brand-mark {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: var(--accent);
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 14px;
+    }
+    .header-links {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 13px;
+    }
+    .pill-link {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      font-weight: 500;
+      transition: all 0.15s ease;
+    }
+    .pill-link:hover { border-color: var(--accent); color: var(--text); }
+    .pill-link.primary {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+    .pill-link.primary:hover { background: var(--accent-hover); }
+
+    .hero {
+      padding: 36px 0 24px;
+    }
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+    }
+    .badge.green {
+      background: var(--emerald-bg);
+      color: var(--emerald-text);
+      border-color: var(--emerald-border);
+    }
+    h1 {
+      margin: 0 0 10px;
+      font-size: clamp(24px, 3.2vw, 34px);
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+    }
+    .subtitle {
+      margin: 0;
+      color: var(--text-muted);
+      font-size: 15px;
+      max-width: 780px;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin: 24px 0 20px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+    }
+    .tab-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      padding: 9px 15px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .tab-btn:hover { border-color: var(--border-strong); color: var(--text); }
+    .tab-btn.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    .panel { display: none; }
+    .panel.active { display: block; }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+    @media (max-width: 860px) {
+      .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+    .card + .card { margin-top: 18px; }
+    .card-title {
+      margin: 0 0 6px;
+      font-size: 16px;
+      font-weight: 700;
+    }
+    .card-desc {
+      margin: 0 0 16px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .field-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    @media (max-width: 560px) {
+      .field-grid { grid-template-columns: 1fr; }
+    }
+    .field { display: flex; flex-direction: column; gap: 5px; }
+    .field label {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+    input[type="number"], input[type="text"], input[type="url"], select, textarea {
+      width: 100%;
+      padding: 9px 11px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: #fff;
+      font-size: 14px;
+      color: var(--text);
+      font-family: inherit;
+    }
+    textarea { resize: vertical; min-height: 120px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; }
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(9, 9, 11, 0.08);
+    }
+
+    .stat-box {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+    }
+    .stat-label { font-size: 12px; color: var(--text-muted); font-weight: 600; }
+    .stat-value { font-size: 24px; font-weight: 800; margin-top: 4px; letter-spacing: -0.02em; }
+    .stat-sub { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+    .stat-box.emerald { background: var(--emerald-bg); border-color: var(--emerald-border); }
+    .stat-box.emerald .stat-value { color: var(--emerald-text); }
+    .stat-box.amber { background: var(--amber-bg); border-color: var(--amber-border); }
+    .stat-box.amber .stat-value { color: var(--amber-text); }
+    .stat-box.red { background: var(--red-bg); border-color: var(--red-border); }
+    .stat-box.red .stat-value { color: var(--red-text); }
+
+    .btn-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+    .btn {
+      appearance: none;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn:hover { background: var(--surface-subtle); }
+    .btn.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .btn.primary:hover { background: var(--accent-hover); }
+
+    .table-wrap { overflow-x: auto; margin-top: 12px; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td {
+      padding: 9px 10px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+    }
+    th { font-weight: 700; background: var(--surface-subtle); color: var(--text-muted); }
+
+    .tag {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+    .tag.scale { background: var(--emerald-bg); color: var(--emerald-text); border: 1px solid var(--emerald-border); }
+    .tag.kill { background: var(--red-bg); color: var(--red-text); border: 1px solid var(--red-border); }
+    .tag.watch { background: var(--amber-bg); color: var(--amber-text); border: 1px solid var(--amber-border); }
+    .tag.info { background: var(--blue-bg); color: var(--blue-text); border: 1px solid var(--blue-border); }
+
+    .check-group { margin-bottom: 18px; }
+    .check-group h3 {
+      margin: 0 0 10px;
+      font-size: 14px;
+      color: var(--text);
+      padding-bottom: 6px;
+      border-bottom: 1px dashed var(--border);
+    }
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.12s;
+    }
+    .check-item:hover { background: var(--surface-subtle); }
+    .check-item input { margin-top: 3px; width: 16px; height: 16px; accent-color: var(--accent); flex-shrink: 0; }
+    .check-item span { font-size: 13.5px; }
+    .check-item small { display: block; color: var(--text-muted); font-size: 12px; margin-top: 2px; }
+
+    .progress-bar {
+      height: 10px;
+      background: var(--surface-subtle);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      margin: 10px 0;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: #10b981;
+      transition: width 0.25s ease, background 0.25s ease;
+    }
+
+    .lint-hit {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      background: var(--surface);
+    }
+    .lint-hit.high { border-left: 4px solid #dc2626; background: #fffafa; }
+    .lint-hit.med { border-left: 4px solid #d97706; background: #fffdf7; }
+    .lint-meta { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 6px; }
+    .lint-rewrite {
+      margin-top: 6px;
+      padding: 7px 10px;
+      border-radius: 6px;
+      background: var(--emerald-bg);
+      color: var(--emerald-text);
+      font-size: 12.5px;
+    }
+
+    .code-box {
+      background: #18181b;
+      color: #f4f4f5;
+      padding: 12px 14px;
+      border-radius: 8px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12.5px;
+      word-break: break-all;
+      margin-top: 8px;
+    }
+
+    footer {
+      margin-top: 48px;
+      padding: 28px 0 40px;
+      border-top: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 13px;
+    }
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+    .toast {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      background: var(--accent);
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(8px);
+      transition: all 0.2s ease;
+      z-index: 100;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container header-inner">
+      <div class="brand">
+        <span class="brand-mark">W</span>
+        <span>WANHE Ad Automation &amp; Compliance Kit</span>
+      </div>
+      <div class="header-links">
+        <a class="pill-link" href="https://github.com/wanhelove-max/wanhe-ad-automation-kit" target="_blank" rel="noopener">GitHub Repo (MIT)</a>
+        <a class="pill-link" href="https://wanhelove-max.github.io/wanhe-global-ops-env-kit/" target="_blank" rel="noopener">防封环境自检工具</a>
+        <a class="pill-link" href="https://wanhe.info" target="_blank" rel="noopener">WANHE Studio 素材画布</a>
+        <a class="pill-link primary" href="http://18.116.36.90/ad-accounts/" target="_blank" rel="noopener">企业广告户极速开户 →</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="badge-row">
+        <span class="badge green">● 100% 浏览器纯本地计算 · 零数据上传</span>
+        <span class="badge">Meta Ads · TikTok Ads · Google Ads / GMC</span>
+        <span class="badge">MIT Open Source</span>
+      </div>
+      <h1>出海广告自动化 &amp; 开户合规预审工具箱</h1>
+      <p class="subtitle">
+        为跨境独立站（Shopify / WooCommerce）与出海优化师打造的一站式开源工具集：实时测算保本 ROAS 与代理户隐性成本、本地跑 CSV 广告止损/扩量巡检、送审前 18 项合规打分、中英广告文案拒审风险扫描，以及标准化 Campaign 命名与 UTM 批量生成。
+      </p>
+
+      <div class="tabs" role="tablist">
+        <button class="tab-btn active" data-tab="roas" role="tab">1. ROAS 盈亏 &amp; 广告巡检</button>
+        <button class="tab-btn" data-tab="audit" role="tab">2. 18 项开户/GMC 合规打分</button>
+        <button class="tab-btn" data-tab="linter" role="tab">3. 中英文案拒审词 Linter</button>
+        <button class="tab-btn" data-tab="utm" role="tab">4. 命名规范 &amp; UTM 批量生成</button>
+      </div>
+    </section>
+
+    <!-- TAB 1: ROAS & TCO + CSV WATCHDOG -->
+    <section id="panel-roas" class="panel active">
+      <div class="grid-2">
+        <div class="card">
+          <h2 class="card-title">单品单位经济与代理户 TCO 输入</h2>
+          <p class="card-desc">调整售价、成本与月广告消耗，实时查看保本 ROAS 与不同开户模式的年度隐性成本差距。</p>
+          <div class="field-grid">
+            <div class="field">
+              <label for="roas-price">商品客单价 / Selling Price ($)</label>
+              <input id="roas-price" type="number" min="1" step="1" value="68" />
+            </div>
+            <div class="field">
+              <label for="roas-cogs">采购成本 / Product COGS ($)</label>
+              <input id="roas-cogs" type="number" min="0" step="0.5" value="18" />
+            </div>
+            <div class="field">
+              <label for="roas-ship">物流与履约 / Shipping ($)</label>
+              <input id="roas-ship" type="number" min="0" step="0.5" value="11" />
+            </div>
+            <div class="field">
+              <label for="roas-fee">收款通道费率 / Payment Fee (%)</label>
+              <input id="roas-fee" type="number" min="0" max="20" step="0.1" value="3.5" />
+            </div>
+            <div class="field">
+              <label for="roas-spend">预计月广告消耗 / Monthly Spend ($)</label>
+              <input id="roas-spend" type="number" min="100" step="500" value="15000" />
+            </div>
+            <div class="field">
+              <label for="roas-topup">海外代理充值手续费 / Top-Up Fee (%)</label>
+              <input id="roas-topup" type="number" min="0" max="20" step="0.5" value="5" />
+            </div>
+            <div class="field">
+              <label for="roas-retainer">海外月租代理费 / Flat Retainer ($/mo)</label>
+              <input id="roas-retainer" type="number" min="0" step="50" value="399" />
+            </div>
+            <div class="field">
+              <label for="roas-target-margin">目标净利率 / Target Net Margin (%)</label>
+              <input id="roas-target-margin" type="number" min="0" max="80" step="1" value="20" />
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2 class="card-title">实时核心投放指标 &amp; 年度成本对比</h2>
+          <p class="card-desc">所有指标根据左侧单位模型自动联动刷新。</p>
+          <div class="grid-2" style="gap:12px;">
+            <div class="stat-box emerald">
+              <div class="stat-label">保本 ROAS（Breakeven ROAS）</div>
+              <div class="stat-value" id="out-be-roas">1.86x</div>
+              <div class="stat-sub" id="out-margin-detail">毛利 $36.62 · 毛利率 53.9%</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-label">最高保本 CPA（Max CPA）</div>
+              <div class="stat-value" id="out-max-cpa">$36.62</div>
+              <div class="stat-sub">单笔获客超过此值即亏损</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-label">达标净利目标 ROAS</div>
+              <div class="stat-value" id="out-target-roas">2.95x</div>
+              <div class="stat-sub" id="out-target-note">留足 20% 净利润后的安全扩量线</div>
+            </div>
+            <div class="stat-box amber">
+              <div class="stat-label">海外代理年隐性手续费</div>
+              <div class="stat-value" id="out-agency-cost">$9,000/yr</div>
+              <div class="stat-sub" id="out-agency-sub">按 5% 充值费率 vs 固定月租 $4,788/yr</div>
+            </div>
+          </div>
+          <div style="margin-top:14px; padding:12px 14px; border-radius:10px; background:var(--blue-bg); border:1px solid var(--blue-border); font-size:13px; color:#1e3a8a;">
+            <strong>合规极速开户省钱参考：</strong>选择专人托管企业户（合规独立站免开户费 + 免费极速通道告别 7–10 天排队），上述年度代理佣金可直接转化为测试预算。
+            <a href="http://18.116.36.90/ad-accounts/" target="_blank" rel="noopener" style="text-decoration:underline; font-weight:700; margin-left:6px;">查看企业户开户对比 →</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:18px;">
+        <h2 class="card-title">浏览器端 CSV 广告自动化巡检（ROAS Watchdog）</h2>
+        <p class="card-desc">
+          粘贴从 Meta / TikTok / Google 导出的 CSV 数据（列头支持 <code>platform,campaign_name,spend,revenue,clicks,impressions,conversions</code>），本地一键识别「亏损止损组」与「高 ROI 扩量组」。完整命令行脚本见仓库 <code>scripts/roas_watchdog.py</code>。
+        </p>
+        <div class="grid-3" style="margin-bottom:12px;">
+          <div class="field">
+            <label for="wd-be">止损线 / Breakeven ROAS</label>
+            <input id="wd-be" type="number" step="0.1" value="2.2" />
+          </div>
+          <div class="field">
+            <label for="wd-target">扩量线 / Target ROAS</label>
+            <input id="wd-target" type="number" step="0.1" value="3.0" />
+          </div>
+          <div class="field">
+            <label for="wd-min-spend">最小判定消耗 / Min Spend ($)</label>
+            <input id="wd-min-spend" type="number" step="5" value="50" />
+          </div>
+        </div>
+        <textarea id="wd-csv" placeholder="粘贴 CSV 报表数据..."></textarea>
+        <div class="btn-row">
+          <button class="btn primary" id="btn-run-wd">运行自动巡检</button>
+          <button class="btn" id="btn-sample-wd">载入示例报表</button>
+          <button class="btn" id="btn-copy-wd">复制 Markdown 日报</button>
+        </div>
+        <div id="wd-summary" style="margin-top:14px;"></div>
+        <div class="table-wrap" id="wd-table"></div>
+      </div>
+    </section>
+
+    <!-- TAB 2: 18-POINT COMPLIANCE AUDIT -->
+    <section id="panel-audit" class="panel">
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+          <div>
+            <h2 class="card-title">Meta / TikTok / Google GMC 18 项送审前合规自检</h2>
+            <p class="card-desc" style="margin-bottom:0;">勾选你的独立站与 BM 已完成项（自动保存在本地浏览器），一键生成可发给优化师或代理审核的 Markdown 预审清单。</p>
+          </div>
+          <div style="text-align:right;">
+            <div style="font-size:28px; font-weight:800;" id="audit-score">0%</div>
+            <div id="audit-verdict" class="tag watch">待核对（0 / 18）</div>
+          </div>
+        </div>
+        <div class="progress-bar"><div id="audit-bar" class="progress-fill"></div></div>
+        <div class="btn-row" style="margin-bottom:16px;">
+          <button class="btn primary" id="btn-copy-audit">复制 Markdown 预审单</button>
+          <button class="btn" id="btn-dl-audit">下载 .md 报告</button>
+          <button class="btn" id="btn-reset-audit">清空全部勾选</button>
+        </div>
+        <div id="audit-container"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: AD COPY POLICY LINTER -->
+    <section id="panel-linter" class="panel">
+      <div class="card">
+        <h2 class="card-title">中英广告文案拒审词扫描器（Ad Copy Policy Linter）</h2>
+        <p class="card-desc">
+          粘贴 Facebook / Instagram / TikTok / Google 广告标题、正文或短视频口播脚本，实时拦截易触发机审封号的高危词，并给出<strong>高转化合规柔化替代建议</strong>。
+        </p>
+        <textarea id="lint-input" placeholder="在这里粘贴你的英文或中文广告文案 / 落地页卖点..."></textarea>
+        <div class="btn-row">
+          <button class="btn primary" id="btn-run-lint">立即扫描风险词</button>
+          <button class="btn" id="btn-sample-lint">载入典型拒审文案示例</button>
+          <button class="btn" id="btn-clear-lint">清空文本</button>
+        </div>
+        <div id="lint-summary" style="margin-top:16px;"></div>
+        <div id="lint-results" style="margin-top:10px;"></div>
+      </div>
+    </section>
+
+    <!-- TAB 4: CAMPAIGN NAMING & UTM BATCH -->
+    <section id="panel-utm" class="panel">
+      <div class="grid-2">
+        <div class="card">
+          <h2 class="card-title">标准化 Campaign 命名 &amp; UTM 生成器</h2>
+          <p class="card-desc">统一团队投放命名规范，确保 GA4 / Shopify / 归因看板数据零错乱。</p>
+          <div class="field-grid">
+            <div class="field">
+              <label for="utm-platform">投放平台 / Platform</label>
+              <select id="utm-platform">
+                <option value="META|facebook|paid_social">Meta Ads (Facebook / IG)</option>
+                <option value="TIKTOK|tiktok|paid_social">TikTok Ads</option>
+                <option value="GOOGLE|google|cpc">Google Ads (Search / Shopping)</option>
+                <option value="YOUTUBE|youtube|paid_video">YouTube Ads</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="utm-country">目标国家 / Country</label>
+              <input id="utm-country" type="text" value="US" />
+            </div>
+            <div class="field">
+              <label for="utm-obj">投放目标 / Objective</label>
+              <select id="utm-obj">
+                <option value="CONV">CONV (Conversions / Purchase)</option>
+                <option value="LEAD">LEAD (Lead Gen)</option>
+                <option value="TRAFFIC">TRAFFIC (Click / View)</option>
+                <option value="SHOP">SHOP (Shopping / PMax)</option>
+                <option value="RETARGET">RETARGET (Remarketing)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="utm-sku">产品简称 / SKU or Product</label>
+              <input id="utm-sku" type="text" value="SolarLamp" />
+            </div>
+            <div class="field">
+              <label for="utm-hook">素材钩子 / Creative Hook</label>
+              <input id="utm-hook" type="text" value="UGC_PainPoint_V1" />
+            </div>
+            <div class="field">
+              <label for="utm-url">落地页链接 / Landing URL</label>
+              <input id="utm-url" type="url" value="https://yourstore.com/products/solar-lamp" />
+            </div>
+          </div>
+          <div class="btn-row">
+            <button class="btn primary" id="btn-add-utm">加入下方批量队列</button>
+            <button class="btn" id="btn-copy-utm-single">复制当前 UTM 链接</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2 class="card-title">实时生成结果</h2>
+          <p class="card-desc">可直接复制到 Meta Ads Manager / TikTok Ads Manager 对应字段。</p>
+          <div class="field">
+            <label>标准化 Campaign Name</label>
+            <div class="code-box" id="out-campaign-name">US_META_CONV_SolarLamp</div>
+          </div>
+          <div class="field" style="margin-top:12px;">
+            <label>完整带参落地页 URL</label>
+            <div class="code-box" id="out-utm-url">https://yourstore.com/products/solar-lamp?utm_source=facebook&amp;utm_medium=paid_social&amp;utm_campaign=US_META_CONV_SolarLamp&amp;utm_content=UGC_PainPoint_V1</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:18px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+          <div>
+            <h2 class="card-title" style="margin-bottom:2px;">批量 UTM 投放队列（<span id="utm-count">0</span> 条）</h2>
+            <p class="card-desc" style="margin-bottom:0;">支持导出 CSV，批量导入表格或自动化工作流（Python CLI 见 <code>scripts/utm_batch_csv.py</code>）。</p>
+          </div>
+          <div class="btn-row" style="margin-top:0;">
+            <button class="btn primary" id="btn-export-utm-csv">导出 CSV 文件</button>
+            <button class="btn" id="btn-clear-utm-list">清空队列</button>
+          </div>
+        </div>
+        <div class="table-wrap" id="utm-queue-wrap">
+          <p style="color:var(--text-muted); font-size:13px;">点击上方「加入下方批量队列」即可累积多组素材链接并一键导出 CSV。</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>
+        <strong>WANHE AI Open-Source Tools</strong> · MIT License · 纯静态本地运行，不收集任何广告账号、CSV 或文案数据。
+      </div>
+      <div style="display:flex; gap:14px; flex-wrap:wrap;">
+        <a href="https://github.com/wanhelove-max/wanhe-ad-automation-kit" target="_blank" rel="noopener">GitHub 源码</a>
+        <a href="https://wanhelove-max.github.io/wanhe-global-ops-env-kit/" target="_blank" rel="noopener">防封环境自检</a>
+        <a href="https://wanhelove-max.github.io/wanhe-offline-2fa-vault/" target="_blank" rel="noopener">离线 2FA 工具</a>
+        <a href="https://wanhe.info" target="_blank" rel="noopener">WANHE Studio</a>
+        <a href="http://18.116.36.90/ad-accounts/" target="_blank" rel="noopener">WANHE AI 官网</a>
+      </div>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast">已复制</div>
+
+  <script>
+    (function () {
+      const $ = (id) => document.getElementById(id);
+      function showToast(msg) {
+        const t = $("toast");
+        t.textContent = msg;
+        t.classList.add("show");
+        clearTimeout(t._timer);
+        t._timer = setTimeout(() => t.classList.remove("show"), 2000);
+      }
+      function copyText(text, label) {
+        navigator.clipboard.writeText(text).then(() => showToast(label || "已复制到剪贴板")).catch(() => {
+          const ta = document.createElement("textarea");
+          ta.value = text;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand("copy");
+          document.body.removeChild(ta);
+          showToast(label || "已复制到剪贴板");
+        });
+      }
+
+      // Tabs
+      document.querySelectorAll(".tab-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+          document.querySelectorAll(".panel").forEach((p) => p.classList.remove("active"));
+          btn.classList.add("active");
+          $("panel-" + btn.dataset.tab).classList.add("active");
+        });
+      });
+
+      // ================= TAB 1: ROAS + AGENCY TCO =================
+      function updateRoas() {
+        const price = Math.max(0.01, parseFloat($("roas-price").value) || 0);
+        const cogs = Math.max(0, parseFloat($("roas-cogs").value) || 0);
+        const ship = Math.max(0, parseFloat($("roas-ship").value) || 0);
+        const feePct = Math.max(0, parseFloat($("roas-fee").value) || 0) / 100;
+        const spend = Math.max(0, parseFloat($("roas-spend").value) || 0);
+        const topupPct = Math.max(0, parseFloat($("roas-topup").value) || 0) / 100;
+        const retainer = Math.max(0, parseFloat($("roas-retainer").value) || 0);
+        const targetMarginPct = Math.max(0, parseFloat($("roas-target-margin").value) || 0) / 100;
+
+        const grossProfit = price - cogs - ship - price * feePct;
+        const marginRatio = grossProfit / price;
+        const beRoas = marginRatio > 0.01 ? 1 / marginRatio : Infinity;
+        const netHeadroom = marginRatio - targetMarginPct;
+        const targetRoas = netHeadroom > 0.01 ? 1 / netHeadroom : Infinity;
+
+        $("out-be-roas").textContent = isFinite(beRoas) ? beRoas.toFixed(2) + "x" : "亏损";
+        $("out-margin-detail").textContent = `单均毛利 $${grossProfit.toFixed(2)} · 毛利率 ${(marginRatio * 100).toFixed(1)}%`;
+        $("out-max-cpa").textContent = grossProfit > 0 ? "$" + grossProfit.toFixed(2) : "$0.00";
+        $("out-target-roas").textContent = isFinite(targetRoas) ? targetRoas.toFixed(2) + "x" : "无法达标";
+        $("out-target-note").textContent = isFinite(targetRoas)
+          ? `保留 ${(targetMarginPct * 100).toFixed(0)}% 净利率的安全扩量线`
+          : "目标净利率高于当前毛利率，请调价或降本";
+
+        const annualTopup = spend * topupPct * 12;
+        const annualRetainer = retainer * 12;
+        $("out-agency-cost").textContent = "$" + Math.round(annualTopup).toLocaleString() + "/yr";
+        $("out-agency-sub").textContent = `按 ${(topupPct * 100).toFixed(1)}% 充值费率 vs 固定月租 $${Math.round(annualRetainer).toLocaleString()}/yr`;
+      }
+      ["roas-price", "roas-cogs", "roas-ship", "roas-fee", "roas-spend", "roas-topup", "roas-retainer", "roas-target-margin"]
+        .forEach((id) => $(id).addEventListener("input", updateRoas));
+      updateRoas();
+
+      // CSV Watchdog
+      const SAMPLE_CSV = `platform,campaign_name,spend,revenue,clicks,impressions,conversions
+Meta,US_META_CONV_SummerDress_UGC01,420,1680,312,13500,28
+Meta,US_META_CONV_SummerDress_Static02,185,240,88,9800,4
+TikTok,UK_TIKTOK_CONV_LedLamp_HookA,310,1147,418,19000,19
+TikTok,US_TIKTOK_CONV_LedLamp_HookB,95,90,62,7200,2
+Google,US_GOOGLE_SHOPPING_BrandCore,260,910,210,8400,17
+Meta,DE_META_CONV_NewTest_V3,38,70,49,2700,2`;
+      let lastWatchdogMd = "";
+
+      function parseCsv(text) {
+        const lines = text.trim().split(/\r?\n/).filter((l) => l.trim());
+        if (lines.length < 2) return [];
+        const headers = lines[0].split(",").map((h) => h.trim().toLowerCase());
+        return lines.slice(1).map((line) => {
+          const cols = line.split(",").map((c) => c.trim());
+          const obj = {};
+          headers.forEach((h, i) => (obj[h] = cols[i] ?? ""));
+          return obj;
+        });
+      }
+
+      function runWatchdog() {
+        const rows = parseCsv($("wd-csv").value);
+        if (!rows.length) {
+          $("wd-summary").innerHTML = '<span class="tag watch">请先粘贴有效 CSV 报表或点击「载入示例报表」</span>';
+          $("wd-table").innerHTML = "";
+          return;
+        }
+        const be = parseFloat($("wd-be").value) || 2.0;
+        const target = parseFloat($("wd-target").value) || 3.0;
+        const minSpend = parseFloat($("wd-min-spend").value) || 50;
+
+        let totalSpend = 0, totalRev = 0, scaleN = 0, killN = 0, watchN = 0;
+        const evaluated = rows.map((r) => {
+          const spend = parseFloat(r.spend) || 0;
+          const rev = parseFloat(r.revenue) || 0;
+          const clicks = parseFloat(r.clicks) || 0;
+          const impr = parseFloat(r.impressions) || 0;
+          const conv = parseInt(r.conversions, 10) || 0;
+          const roas = spend > 0 ? rev / spend : 0;
+          const ctr = impr > 0 ? (clicks / impr) * 100 : 0;
+          totalSpend += spend;
+          totalRev += rev;
+
+          let action = "WATCH", tagClass = "watch", reason = "消耗未达判定门槛或观察波动";
+          if (spend >= minSpend && roas < be) {
+            action = "KILL / PAUSE"; tagClass = "kill"; killN++;
+            reason = `ROAS ${roas.toFixed(2)}x < 保本线 ${be.toFixed(2)}x，建议止损关停`;
+          } else if (spend >= minSpend && roas >= target && ctr >= 1.2) {
+            action = "SCALE +20%"; tagClass = "scale"; scaleN++;
+            reason = `ROAS ${roas.toFixed(2)}x ≥ 扩量线 ${target.toFixed(2)}x 且 CTR 达标`;
+          } else {
+            watchN++;
+          }
+          return {
+            platform: r.platform || "-",
+            name: r.campaign_name || r.campaign || "-",
+            spend, rev, roas, ctr, conv, action, tagClass, reason
+          };
+        });
+
+        const blended = totalSpend > 0 ? totalRev / totalSpend : 0;
+        $("wd-summary").innerHTML = `
+          <div class="grid-4">
+            <div class="stat-box"><div class="stat-label">总消耗 / 总回收</div><div class="stat-value" style="font-size:18px;">$${totalSpend.toFixed(0)} / $${totalRev.toFixed(0)}</div><div class="stat-sub">综合 ROAS ${blended.toFixed(2)}x</div></div>
+            <div class="stat-box emerald"><div class="stat-label">🟢 建议扩量组</div><div class="stat-value" style="font-size:20px;">${scaleN}</div><div class="stat-sub">ROAS ≥ ${target}x</div></div>
+            <div class="stat-box red"><div class="stat-label">🔴 建议止损组</div><div class="stat-value" style="font-size:20px;">${killN}</div><div class="stat-sub">ROAS &lt; ${be}x</div></div>
+            <div class="stat-box amber"><div class="stat-label">🟡 持续观察组</div><div class="stat-value" style="font-size:20px;">${watchN}</div><div class="stat-sub">待积累数据 / 换素材</div></div>
+          </div>`;
+
+        $("wd-table").innerHTML = `
+          <table>
+            <thead><tr><th>平台</th><th>广告系列</th><th>消耗</th><th>回收</th><th>ROAS</th><th>CTR</th><th>建议动作</th><th>判定依据</th></tr></thead>
+            <tbody>
+              ${evaluated.map((e) => `
+                <tr>
+                  <td>${e.platform}</td>
+                  <td><strong>${e.name}</strong></td>
+                  <td>$${e.spend.toFixed(2)}</td>
+                  <td>$${e.rev.toFixed(2)}</td>
+                  <td><strong>${e.roas.toFixed(2)}x</strong></td>
+                  <td>${e.ctr.toFixed(2)}%</td>
+                  <td><span class="tag ${e.tagClass}">${e.action}</span></td>
+                  <td>${e.reason}</td>
+                </tr>`).join("")}
+            </tbody>
+          </table>`;
+
+        lastWatchdogMd = [
+          `# Daily Ad Automation Watchdog Report`,
+          `- Total Spend: $${totalSpend.toFixed(2)} | Revenue: $${totalRev.toFixed(2)} | Blended ROAS: ${blended.toFixed(2)}x`,
+          `- Scale Winners: ${scaleN} | Kill Candidates: ${killN} | Watch List: ${watchN}`,
+          "",
+          ...evaluated.map((e) => `- [${e.action}] (${e.platform}) ${e.name}: Spend $${e.spend.toFixed(2)}, ROAS ${e.roas.toFixed(2)}x, CTR ${e.ctr.toFixed(2)}% — ${e.reason}`)
+        ].join("\n");
+      }
+
+      $("btn-sample-wd").addEventListener("click", () => {
+        $("wd-csv").value = SAMPLE_CSV;
+        runWatchdog();
+      });
+      $("btn-run-wd").addEventListener("click", runWatchdog);
+      $("btn-copy-wd").addEventListener("click", () => {
+        if (!lastWatchdogMd) runWatchdog();
+        if (lastWatchdogMd) copyText(lastWatchdogMd, "已复制 Markdown 巡检日报");
+      });
+      $("wd-csv").value = SAMPLE_CSV;
+      runWatchdog();
+
+      // ================= TAB 2: 18-POINT COMPLIANCE AUDIT =================
+      const AUDIT_GROUPS = [
+        {
+          title: "一、独立站合规基础页与真实主体（4 项）",
+          items: [
+            { id: "a1", text: "清晰完整的退换货政策（Refund & Return Policy）", sub: "注明退货期限、运费承担方与处理周期，且与结账页一致" },
+            { id: "a2", text: "完整物流配送政策（Shipping Policy）", sub: "标明备货天数 + 配送区间天数，避免模糊写「极速到达」" },
+            { id: "a3", text: "隐私条款与服务协议（Privacy & Terms）", sub: "含 Cookie / Pixel 追踪说明与 GDPR/CCPA 联系方式" },
+            { id: "a4", text: "真实可联系的 Contact Us 页面", sub: "包含品牌域名企业邮箱（如 support@domain.com）、真实办公地址与客服工作时间" }
+          ]
+        },
+        {
+          title: "二、商品定价、结账链路与 Google GMC 规范（5 项）",
+          items: [
+            { id: "a5", text: "全站与 GMC Feed 商品价格、币种与库存 100% 一致", sub: "杜绝落地页货币与结账页自动跳变导致 GMC Misrepresentation 封户" },
+            { id: "a6", text: "结账流程实测畅通（Checkout & Payment 可完整跑通）", sub: "支持主流信用卡/PayPal，无死链、无强制登录弹窗拦截" },
+            { id: "a7", text: "运费与税费在最终付款前完全透明展示", sub: "无隐藏附加费或结账最后一步突然加价" },
+            { id: "a8", text: "无虚假倒计时、伪造全站 90% OFF 或夸大疗效背书", sub: "避免触发 Meta/Google 虚假促销与误导性陈述机审" },
+            { id: "a9", text: "商品图无大面积牛皮癣水印，SKU 标题/GTIN 规范", sub: "符合 Google Shopping 与 Meta Catalog 审核标准" }
+          ]
+        },
+        {
+          title: "三、数据追踪与归因基建（4 项）",
+          items: [
+            { id: "a10", text: "已配置 Meta Pixel + Conversions API (CAPI) 服务端回传", sub: "且已验证 event_id 事件去重，避免 Purchase 双重计数" },
+            { id: "a11", text: "已配置 TikTok Pixel + Events API 或 Google GA4 转化追踪", sub: "核心漏斗 ViewContent → AddToCart → InitiateCheckout → Purchase 均亮绿灯" },
+            { id: "a12", text: "Business Manager 已完成品牌域名所有权验证（Domain Verification）", sub: "DNS TXT 记录生效并配置 Aggregated Event Measurement 优先级" },
+            { id: "a13", text: "所有广告链接统一挂标准化 UTM 参数", sub: "确保独立站后台与广告平台跨渠道归因可核对" }
+          ]
+        },
+        {
+          title: "四、企业主体、BM 权限与网络隔离安全（5 项）",
+          items: [
+            { id: "a14", text: "营业执照主体、独立站页脚主体与收款主体逻辑一致", sub: "如存在关联母子公司关系已提前准备授权证明" },
+            { id: "a15", text: "所有 BM 管理员已开启 2FA 双重验证并设置至少 2 名备用管理员", sub: "防止单号受限导致整个资产池与 Pixel 锁死" },
+            { id: "a16", text: "首投素材已通过违禁词 Linter 检查，无前后对比/敏感暗示", sub: "新户冷启动前 72 小时优先使用高合规白品原生素材" },
+            { id: "a17", text: "移动端落地页首屏加载时间 < 3 秒，无恶意重定向", sub: "高跳出率与跳转域名极易触发广告系统风控" },
+            { id: "a18", text: "运营登录与投放管理使用固定、纯净、非机房污染的独立网络环境", sub: "杜绝多人共享公共节点频繁切 IP 引发 BM 连坐受限" }
+          ]
+        }
+      ];
+      const STORAGE_KEY = "wanhe_ad_audit_v1";
+      let auditState = {};
+      try { auditState = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}"); } catch {}
+
+      function renderAudit() {
+        const wrap = $("audit-container");
+        wrap.innerHTML = AUDIT_GROUPS.map((g) => `
+          <div class="check-group">
+            <h3>${g.title}</h3>
+            ${g.items.map((item) => `
+              <label class="check-item">
+                <input type="checkbox" data-id="${item.id}" ${auditState[item.id] ? "checked" : ""} />
+                <span>${item.text}<small>${item.sub}</small></span>
+              </label>`).join("")}
+          </div>`).join("");
+
+        wrap.querySelectorAll('input[type="checkbox"]').forEach((cb) => {
+          cb.addEventListener("change", () => {
+            auditState[cb.dataset.id] = cb.checked;
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(auditState));
+            updateAuditScore();
+          });
+        });
+        updateAuditScore();
+      }
+
+      function updateAuditScore() {
+        const all = AUDIT_GROUPS.flatMap((g) => g.items);
+        const done = all.filter((i) => auditState[i.id]).length;
+        const pct = Math.round((done / all.length) * 100);
+        $("audit-score").textContent = pct + "%";
+        const bar = $("audit-bar");
+        bar.style.width = pct + "%";
+        const v = $("audit-verdict");
+        if (pct >= 85) {
+          bar.style.background = "#10b981";
+          v.className = "tag scale";
+          v.textContent = `可送审开户（${done} / ${all.length}）`;
+        } else if (pct >= 60) {
+          bar.style.background = "#f59e0b";
+          v.className = "tag watch";
+          v.textContent = `建议补齐缺失项后再送审（${done} / ${all.length}）`;
+        } else {
+          bar.style.background = "#ef4444";
+          v.className = "tag kill";
+          v.textContent = `高拒审风险 · 需优先整改（${done} / ${all.length}）`;
+        }
+      }
+
+      function buildAuditMd() {
+        const all = AUDIT_GROUPS.flatMap((g) => g.items);
+        const done = all.filter((i) => auditState[i.id]).length;
+        const pct = Math.round((done / all.length) * 100);
+        const lines = [
+          `# WANHE Pre-Audit Ad Account & GMC Compliance Report`,
+          `- Generated: ${new Date().toISOString().slice(0, 10)}`,
+          `- Readiness Score: **${pct}% (${done}/${all.length})**`,
+          ""
+        ];
+        AUDIT_GROUPS.forEach((g) => {
+          lines.push(`## ${g.title}`);
+          g.items.forEach((i) => {
+            lines.push(`- [${auditState[i.id] ? "x" : " "}] ${i.text}`);
+          });
+          lines.push("");
+        });
+        return lines.join("\n");
+      }
+
+      $("btn-copy-audit").addEventListener("click", () => copyText(buildAuditMd(), "已复制 18 项合规预审单"));
+      $("btn-dl-audit").addEventListener("click", () => {
+        const blob = new Blob([buildAuditMd()], { type: "text/markdown;charset=utf-8" });
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = "wanhe-ad-compliance-preaudit.md";
+        a.click();
+        URL.revokeObjectURL(a.href);
+        showToast("已导出 Markdown 预审单");
+      });
+      $("btn-reset-audit").addEventListener("click", () => {
+        auditState = {};
+        localStorage.removeItem(STORAGE_KEY);
+        renderAudit();
+        showToast("已清空勾选状态");
+      });
+      renderAudit();
+
+      // ================= TAB 3: AD COPY POLICY LINTER =================
+      const LINT_RULES = [
+        { sev: "high", cat: "个人痛点直指 (Personal Attributes)", re: /(are you (overweight|fat|bald|broke|depressed|lonely)|tired of your (acne|wrinkles|belly fat)|你的(脱发|肥胖|皱纹|痘痘|黑头|自卑)|你是不是还在为.*烦恼)/gi, reason: "Meta/TikTok 严禁直接断言或指责受众的身材、健康、外貌或财务缺陷。", rewrite: "改为场景共鸣/第三人称体验：「专为敏感肌日常舒缓设计」「告别繁琐护理步骤，轻松开启轻盈状态」。" },
+        { sev: "high", cat: "绝对化/包治保证 (Unrealistic & Guaranteed Claims)", re: /(100%\s*(guaranteed|effective|cure|safe)|guaranteed results|instant cure|miracle\s+\w+|根治|彻底治愈|永久有效|100%有效|包过|稳赚不赔|绝对安全)/gi, reason: "平台机审对绝对化承诺、疗效保证触发率极高，易直接判罚账户。", rewrite: "改为基于真实体验与具体工艺的柔和表述：「经实测体感显著提升」「高标准品控，支持无忧售后保障」。" },
+        { sev: "high", cat: "医疗疗效/短期暴瘦暗示 (Medical & Weight-Loss)", re: /(lose\s+\d+\s*(lbs|pounds|kg)\s+in\s+\d+\s*(days|weeks)|burn belly fat fast|clinically proven to cure|抗癌|防癌|消炎杀菌|降三高|7天瘦|三天见效|快速暴瘦)/gi, reason: "健康与塑形类目严禁承诺固定周期量化减重或使用医疗处方级功效词。", rewrite: "聚焦成分质感与生活方式辅助：「轻负担日常营养搭配」「助力保持轻盈活力日常」。" },
+        { sev: "high", cat: "夸大金融回报 (Get-Rich-Quick / Financial)", re: /(get rich quick|make \$\d{3,} a day|passive income guaranteed|double your money|日赚\d+|躺赚|翻倍收益|一夜暴富|零风险高回报)/gi, reason: "涉及不切实际的金融收益承诺会触发反欺诈高危拒审。", rewrite: "聚焦工具效率与可验证流程：「通过自动化工作流节省每日 2 小时重复复盘时间」。" },
+        { sev: "med", cat: "极限词/绝对排他 (Superlatives)", re: /(\b#1 in the world\b|\bbest ever\b|全网最低|全网第一|国家级|顶级独家|史无前例|独一无二)/gi, reason: "缺少权威第三方证明的极限词易在 Google/TikTok 审核中被打回。", rewrite: "改用具体可核验数据或口碑事实：「累计服务 10,000+ 跨境团队」「复购率口碑之选」。" },
+        { sev: "med", cat: "前后对比/诱导点击 (Before-After & Clickbait)", re: /(before\s*(&|and)\s*after|shocking secret doctors hate|you won't believe|前后对比|惊呆了|不看后悔|点击就送)/gi, reason: "前后对比画面/文案与诱导式标题党会降低账户质量分甚至拒审。", rewrite: "改用真实使用流程拆解：「30 秒看懂核心亮点与实拍细节」。" },
+        { sev: "med", cat: "虚假紧迫感 (Fake Scarcity)", re: /(only 1 left forever|last chance ever|offer expires in 5 minutes|仅剩最后1件|错过再等一年|马上封杀)/gi, reason: "不可验证的倒计时与恐吓式紧迫话术属于 GMC/Meta 误导促销红线。", rewrite: "改用真实活动周期说明：「限时季末礼遇进行中，库存以页面实时展示为准」。" }
+      ];
+
+      function runLinter() {
+        const text = $("lint-input").value.trim();
+        if (!text) {
+          $("lint-summary").innerHTML = '<span class="tag watch">请先输入需要检测的广告文案</span>';
+          $("lint-results").innerHTML = "";
+          return;
+        }
+        const hits = [];
+        LINT_RULES.forEach((rule) => {
+          const matches = [...text.matchAll(rule.re)].map((m) => m[0]);
+          if (matches.length) {
+            hits.push({ ...rule, matched: [...new Set(matches)] });
+          }
+        });
+
+        const highCount = hits.filter((h) => h.sev === "high").length;
+        const medCount = hits.filter((h) => h.sev === "med").length;
+        if (!hits.length) {
+          $("lint-summary").innerHTML = '<div class="stat-box emerald"><div class="stat-label">合规扫描结果</div><div class="stat-value" style="font-size:18px;">✅ 未检出高危违禁词</div><div class="stat-sub">文案整体表述稳健；送审前仍建议同步核对落地页图片与价格一致性。</div></div>';
+          $("lint-results").innerHTML = "";
+          return;
+        }
+        $("lint-summary").innerHTML = `<div class="stat-box ${highCount ? "red" : "amber"}"><div class="stat-label">风险预警</div><div class="stat-value" style="font-size:18px;">命中 ${hits.length} 类风险（高危 ${highCount} · 中危 ${medCount}）</div><div class="stat-sub">建议按下方柔化建议替换后再提交 Meta / TikTok / Google 审核。</div></div>`;
+        $("lint-results").innerHTML = hits.map((h) => `
+          <div class="lint-hit ${h.sev}">
+            <div class="lint-meta">
+              <span class="tag ${h.sev === "high" ? "kill" : "watch"}">${h.sev === "high" ? "高危拒审" : "中危提醒"}</span>
+              <strong>${h.cat}</strong>
+              <span class="tag info">命中词：${h.matched.join(" / ")}</span>
+            </div>
+            <div style="font-size:13px; color:var(--text-muted);">${h.reason}</div>
+            <div class="lint-rewrite"><strong>合规高转化改写建议：</strong>${h.rewrite}</div>
+          </div>`).join("");
+      }
+
+      $("btn-run-lint").addEventListener("click", runLinter);
+      $("btn-sample-lint").addEventListener("click", () => {
+        $("lint-input").value = "Are you overweight and tired of your belly fat? Try our miracle tea — 100% guaranteed to lose 15 lbs in 7 days! 全网最低价，彻底治愈顽固烦恼，仅剩最后1件，点击就送！";
+        runLinter();
+      });
+      $("btn-clear-lint").addEventListener("click", () => {
+        $("lint-input").value = "";
+        $("lint-summary").innerHTML = "";
+        $("lint-results").innerHTML = "";
+      });
+
+      // ================= TAB 4: CAMPAIGN NAMING & UTM BATCH =================
+      let utmQueue = [];
+      function cleanToken(v) {
+        return (v || "").trim().replace(/[^a-zA-Z0-9_-]+/g, "_").replace(/^_+|_+$/g, "") || "NA";
+      }
+      function computeUtm() {
+        const [platCode, source, medium] = $("utm-platform").value.split("|");
+        const country = cleanToken($("utm-country").value).toUpperCase();
+        const obj = cleanToken($("utm-obj").value).toUpperCase();
+        const sku = cleanToken($("utm-sku").value);
+        const hook = cleanToken($("utm-hook").value);
+        const baseUrl = ($("utm-url").value || "https://yourstore.com/").trim();
+        const campaign = `${country}_${platCode}_${obj}_${sku}`;
+        let finalUrl = baseUrl;
+        try {
+          const u = new URL(baseUrl);
+          u.searchParams.set("utm_source", source);
+          u.searchParams.set("utm_medium", medium);
+          u.searchParams.set("utm_campaign", campaign);
+          u.searchParams.set("utm_content", hook);
+          finalUrl = u.toString();
+        } catch {
+          finalUrl = `${baseUrl}?utm_source=${source}&utm_medium=${medium}&utm_campaign=${campaign}&utm_content=${hook}`;
+        }
+        $("out-campaign-name").textContent = campaign;
+        $("out-utm-url").textContent = finalUrl;
+        return { campaign, source, medium, hook, finalUrl };
+      }
+      ["utm-platform", "utm-country", "utm-obj", "utm-sku", "utm-hook", "utm-url"].forEach((id) => {
+        $(id).addEventListener("input", computeUtm);
+        $(id).addEventListener("change", computeUtm);
+      });
+      computeUtm();
+
+      function renderUtmQueue() {
+        $("utm-count").textContent = utmQueue.length;
+        if (!utmQueue.length) {
+          $("utm-queue-wrap").innerHTML = '<p style="color:var(--text-muted); font-size:13px;">点击上方「加入下方批量队列」即可累积多组素材链接并一键导出 CSV。</p>';
+          return;
+        }
+        $("utm-queue-wrap").innerHTML = `
+          <table>
+            <thead><tr><th>#</th><th>Campaign Name</th><th>Source / Medium</th><th>Content Hook</th><th>UTM URL</th></tr></thead>
+            <tbody>
+              ${utmQueue.map((item, idx) => `
+                <tr>
+                  <td>${idx + 1}</td>
+                  <td><strong>${item.campaign}</strong></td>
+                  <td>${item.source} / ${item.medium}</td>
+                  <td>${item.hook}</td>
+                  <td style="word-break:break-all; max-width:340px;">${item.finalUrl}</td>
+                </tr>`).join("")}
+            </tbody>
+          </table>`;
+      }
+
+      $("btn-add-utm").addEventListener("click", () => {
+        utmQueue.push(computeUtm());
+        renderUtmQueue();
+        showToast("已加入批量队列");
+      });
+      $("btn-copy-utm-single").addEventListener("click", () => {
+        copyText(computeUtm().finalUrl, "已复制 UTM 投放链接");
+      });
+      $("btn-clear-utm-list").addEventListener("click", () => {
+        utmQueue = [];
+        renderUtmQueue();
+        showToast("已清空队列");
+      });
+      $("btn-export-utm-csv").addEventListener("click", () => {
+        if (!utmQueue.length) {
+          showToast("队列为空，请先添加条目");
+          return;
+        }
+        const header = "campaign_name,utm_source,utm_medium,utm_content,final_url";
+        const body = utmQueue.map((r) => [r.campaign, r.source, r.medium, r.hook, r.finalUrl].map((v) => `"${String(v).replace(/"/g, '""')}"`).join(",")).join("\n");
+        const blob = new Blob([header + "\n" + body], { type: "text/csv;charset=utf-8" });
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = "wanhe-utm-batch.csv";
+        a.click();
+        URL.revokeObjectURL(a.href);
+        showToast("已导出 CSV 文件");
+      });
+    })();
+  </script>
+</body>
+</html>
